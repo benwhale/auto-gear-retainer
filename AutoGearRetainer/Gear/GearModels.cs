@@ -73,6 +73,16 @@ public sealed class PlannedChange
     public required GearItem New { get; init; }
 }
 
+public static unsafe class RetainerState
+{
+    /// <summary>True while a venture is assigned: in progress, or done but the report not yet viewed.</summary>
+    public static bool IsOnVenture(RetainerManager.Retainer* r) => r != null && r->VentureId != 0;
+
+    public const string VentureMessage =
+        "This retainer is on a venture. The game won't let you change their gear until it's over " +
+        "(if it's finished, view the venture report first). Here's what would change:";
+}
+
 public sealed class GearPlan
 {
     public ulong RetainerId { get; init; }
@@ -80,6 +90,12 @@ public sealed class GearPlan
     public string ClassJobName { get; init; } = "";
     public byte ClassJob { get; init; }
     public byte Level { get; init; }
+
+    /// <summary>
+    /// The retainer has a venture assigned (in progress, or finished with a report waiting).
+    /// The game won't let you change a retainer's gear until the venture is over.
+    /// </summary>
+    public bool OnVenture { get; init; }
     public uint CurrentAverageItemLevel { get; set; }
     public uint NewAverageItemLevel { get; set; }
     public List<PlannedChange> Changes { get; } = new();
