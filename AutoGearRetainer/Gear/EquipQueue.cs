@@ -62,6 +62,7 @@ public sealed unsafe class EquipQueue
         var active = rm != null ? rm->GetActiveRetainer() : null;
         if (active == null || active->RetainerId != retainerId) { Abort("the retainer was closed or changed"); return; }
         if (!RetainerWindow.IsOpen) { Abort("the retainer's gear window was closed"); return; }
+        if (RetainerState.IsOnVenture(active)) { Abort("the retainer is on a venture, so the game won't allow gear changes"); return; }
 
         var im = InventoryManager.Instance();
         var step = steps.Peek();

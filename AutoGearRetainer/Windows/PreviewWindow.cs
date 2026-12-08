@@ -56,6 +56,9 @@ public sealed class PreviewWindow : Window
 
         ImGui.Separator();
 
+        if (p.OnVenture && p.Changes.Count > 0)
+            ImGui.TextColored(ImGuiColors.DalamudOrange, RetainerState.VentureMessage);
+
         if (p.Changes.Count == 0)
         {
             ImGui.TextWrapped("No upgrades found. This retainer is already wearing the best gear you have spare for it.");
@@ -88,15 +91,20 @@ public sealed class PreviewWindow : Window
 
         var running = plugin.Equipper.IsRunning;
         var windowOpen = RetainerWindow.IsOpen;
-        using (ImRaii.Disabled(running || p.Changes.Count == 0 || !windowOpen))
+        using (ImRaii.Disabled(running || p.Changes.Count == 0 || !windowOpen || p.OnVenture))
         {
             if (ImGui.Button("Equip"))
             {
                 plugin.Equipper.Start(p, plugin.Configuration.MoveDelayMs);
             }
         }
-        if (!windowOpen && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-            ImGui.SetTooltip("Open the retainer's gear window first (\"View retainer attributes and gear\").");
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+        {
+            if (p.OnVenture)
+                ImGui.SetTooltip("This retainer is on a venture, so the game won't allow gear changes.");
+            else if (!windowOpen)
+                ImGui.SetTooltip("Open the retainer's gear window first (\"View retainer attributes and gear\").");
+        }
 
         ImGui.SameLine();
         if (running)
