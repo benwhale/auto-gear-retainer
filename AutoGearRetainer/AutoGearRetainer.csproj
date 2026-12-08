@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.1.0.0</Version>
+    <Author>benwhale</Author>
+    <Name>Auto Gear Retainer</Name>
+    <Punchline>A "Recommended Gear" button for your retainers.</Punchline>
+    <Description>Adds a Recommended Gear button to the retainer's gear window. It picks the highest item level gear the retainer's class and level can wear from your inventory and Armoury Chest, skips anything saved in your gearsets, shows a preview and equips it on confirm.</Description>
+    <RepoUrl>https://github.com/benwhale/auto-gear-retainer</RepoUrl>
+    <Tags>retainer;gear;ventures</Tags>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+</Project>

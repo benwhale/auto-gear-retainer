@@ -1,1 +1,60 @@
-# auto-gear-retainer
+# Auto Gear Retainer
+
+A Dalamud plugin that adds a **Recommended Gear** button to your retainer's gear window. It works like the game's own button on your Character window, but for retainers.
+
+It looks through your bags and Armoury Chest, picks the highest item level gear your retainer's class can wear at its current level, and **skips anything saved in your gearsets**. It shows you what will change and only equips the gear when you click **Equip**.
+
+## Using it
+
+1. Summon a retainer and choose **View retainer attributes and gear**.
+2. Click **Recommended Gear** under the bottom-right corner of the window, or type `/autogear`.
+3. Check the preview, which shows each slot, current item → recommended item, and the item level change.
+4. Click **Equip**.
+
+`/autogear config` opens the settings.
+
+## How it picks gear
+
+- **Eligible:** gear whose class/job category includes the retainer's class (or job, if it has a soul crystal) and whose equip level is at or below the retainer's level.
+- **Best:** highest item level. If Gathering + Perception tie-breaking is turned on, ties for Miner, Botanist and Fisher go to the piece with the higher combined stats. Materia and HQ are included, using the game's own stat function. Remaining ties go to HQ.
+- **Gearset protection:** for every item saved in a gearset, the plugin holds back as many copies as a single gearset uses (so 2 for a doubled ring). If you own extra copies, the spares can still go to a retainer. When there are several copies, the one with the most materia is the one held back.
+- **Never touched:** anything you're wearing, anything on your exclude list, and (if you turn it on) anything with materia.
+- **Rings:** the best two overall, counting the rings the retainer already wears. It never picks two of the same unique ring.
+- **Weapons:** it won't pick a two-handed main hand if the retainer has an off hand equipped. (Retainer classes don't switch between one- and two-handers, so this almost never matters.)
+- **Skipped on purpose:** gear locked to a race or gender (the plugin can't read the retainer's race), Grand Company gear, PvP gear, and pieces that cover more than one slot (robes that hide your legs, for example).
+
+### The game's unique-item rules
+
+The game also blocks some unique-item moves for retainers, and the plugin follows the same rules:
+
+- A unique item can't go to a retainer that already has a copy of it in the retainer's own inventory.
+- A unique item the retainer is wearing can't be swapped out if you carry another copy of it, because you'd end up with two. In that case the preview shows a yellow note for that slot.
+
+## How it equips
+
+Equipping follows the same approach as [Artisan](https://github.com/PunishXIV/Artisan)'s gear swap. It calls `InventoryManager.MoveItemSlot` once for each item, from your bag or Armoury slot into the retainer's equipped-items container. That's the same move as dragging the item onto the retainer's gear window yourself. The item the retainer was wearing goes back into the slot the new one came from.
+
+- **One item at a time:** it waits until the item actually shows up on the retainer before starting the next one, with a configurable delay between moves (default 300 ms).
+- **Retries:** up to 3 tries per item, with a 3 second timeout for each.
+- **Stops** if you close the gear window, switch retainer, or the item is no longer where it was. You can also click **Stop** at any time.
+- **Only on request:** nothing runs on its own. Every equip comes from you clicking **Equip**, and it only makes moves you could make by hand.
+
+## Building
+
+Requires the .NET 10 SDK and Dalamud API 15 (the Dalamud.NET.Sdk downloads everything else).
+
+```
+dotnet build -c Release
+```
+
+Then in game, open `/xlsettings` → Experimental → Dev Plugin Locations, add `AutoGearRetainer/bin/x64/Release/AutoGearRetainer.dll` (or the folder it's in), and enable it in `/xlplugins` → Dev Tools.
+
+## Known limitations / things to check first time
+
+- **Not yet tested in game.** It compiles against Dalamud 15.0.4.2, but the first run should be on a retainer whose gear you don't mind moving around. Check `/xllog` if anything looks off.
+- The button assumes the game's retainer gear window is the addon called `RetainerCharacter`. If the button doesn't appear, that name is the first thing to check (`/xldata` → Addon Inspector while the window is open), in `Gear/RetainerWindow.cs`.
+- It only uses items in your bags and Armoury Chest, not items stored in the retainer's own inventory. Pull those into your bags first. This is also how the game itself expects you to equip a retainer.
+
+## Disclaimer
+
+Third-party tools are against the FFXIV Terms of Service. Use at your own risk.
