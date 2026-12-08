@@ -7,7 +7,7 @@ It looks through your bags and Armoury Chest, picks the highest item level gear 
 ## Using it
 
 1. Summon a retainer and choose **View retainer attributes and gear**.
-2. Click **Recommended Gear** under the bottom-right corner of the window, or type `/autogear`.
+2. Click **Recommended Gear** in the bottom-right corner of the window, or type `/autogear`.
 3. Check the preview, which shows each slot, current item → recommended item, and the item level change.
 4. Click **Equip**.
 
