@@ -1,3 +1,4 @@
+using System;
 using System.Numerics;
 using AutoGearRetainer.Gear;
 using Dalamud.Bindings.ImGui;
@@ -34,9 +35,23 @@ public sealed class RetainerButtonOverlay : Window
     {
         if (RetainerWindow.TryGetBounds(out var pos, out var size))
         {
-            // Just below the window's bottom-right corner, so we never cover game UI.
-            var buttonWidth = ImGui.CalcTextSize("Recommended Gear").X + (ImGui.GetStyle().FramePadding.X * 2) + (ImGui.GetStyle().WindowPadding.X * 2);
-            Position = new Vector2(pos.X + size.X - buttonWidth, pos.Y + size.Y);
+            // Inside the window, in the empty strip along its bottom edge (below the stats and
+            // gear panels, which end ~45 units above the bottom), right-aligned like the game's
+            // own Recommended Gear button. The window's own scale is used so it tracks UI size.
+            var style = ImGui.GetStyle();
+            var buttonSize = new Vector2(
+                ImGui.CalcTextSize("Recommended Gear").X + (style.FramePadding.X * 2) + (style.WindowPadding.X * 2),
+                ImGui.GetFrameHeight() + (style.WindowPadding.Y * 2));
+            var scale = RetainerWindow.Scale;
+            var x = pos.X + size.X - buttonSize.X - (16 * scale);
+            var y = pos.Y + size.Y - buttonSize.Y - (10 * scale);
+
+            // Never let it leave the screen.
+            var display = ImGui.GetIO().DisplaySize;
+            x = Math.Clamp(x, 0, Math.Max(0, display.X - buttonSize.X));
+            y = Math.Clamp(y, 0, Math.Max(0, display.Y - buttonSize.Y));
+
+            Position = new Vector2(x, y);
             PositionCondition = ImGuiCond.Always;
         }
     }
