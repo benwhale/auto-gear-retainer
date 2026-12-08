@@ -19,6 +19,16 @@ public static class RetainerWindow
         }
     }
 
+    /// <summary>The window's UI scale (1.5 at the game's "150%" setting).</summary>
+    public static float Scale
+    {
+        get
+        {
+            var a = Addon;
+            return a.IsNull ? 1f : a.Scale;
+        }
+    }
+
     /// <summary>Top-left corner and scaled size of the window on screen.</summary>
     public static bool TryGetBounds(out Vector2 position, out Vector2 size)
     {
