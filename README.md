@@ -23,6 +23,10 @@ It looks through your bags and Armoury Chest, picks the highest item level gear 
 - **Weapons:** it won't pick a two-handed main hand if the retainer has an off hand equipped. (Retainer classes don't switch between one- and two-handers, so this almost never matters.)
 - **Skipped on purpose:** gear locked to a race or gender (the plugin can't read the retainer's race), Grand Company gear, PvP gear, and pieces that cover more than one slot (robes that hide your legs, for example).
 
+### Retainers on a venture
+
+The game won't let you change a retainer's gear while it has a venture assigned. That includes a finished venture whose report you haven't viewed yet. For a retainer on a venture, the preview still shows what would change, but **Equip** is disabled until the venture is over. If a venture starts while equipping is running, equipping stops.
+
 ### The game's unique-item rules
 
 The game also blocks some unique-item moves for retainers, and the plugin follows the same rules:

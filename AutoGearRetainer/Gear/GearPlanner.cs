@@ -73,6 +73,7 @@ public sealed unsafe class GearPlanner
             ClassJob = retainer->ClassJob,
             ClassJobName = classJobSheet.TryGetRow(retainer->ClassJob, out var cj) ? cj.Abbreviation.ToString() : $"#{retainer->ClassJob}",
             Level = retainer->Level,
+            OnVenture = RetainerState.IsOnVenture(retainer),
         };
         var isGatherer = retainer->ClassJob is 16 or 17 or 18;
 
