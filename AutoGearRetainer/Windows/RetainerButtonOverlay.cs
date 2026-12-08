@@ -9,17 +9,17 @@ namespace AutoGearRetainer.Windows;
 
 /// <summary>
 /// A square "Recommended Gear" icon button on the retainer gear window, in the same place as the
-/// one on your own Character window: the top-right corner of the gear panel, which on the retainer
-/// window is the empty space to the right of "VENTURE".
+/// one on your own Character window: the top-left corner of the gear panel, which on the retainer
+/// window is the space to the left of "VENTURE".
 /// </summary>
 public sealed class RetainerButtonOverlay : Window
 {
     // Positions in the RetainerCharacter addon's own (unscaled) units, from the Addon Inspector:
-    // the gear panel (node #108) starts at x=392, and its right column of slots ends at
-    // 392 + 262 + 52 = 706. The "VENTURE" row (node #102) is at y=46 and 36 units tall,
-    // the same size as the game's own square buttons.
+    // the "VENTURE" row (node #102) starts at x=392, y=46 and holds a hidden 36x36 button
+    // (node #103) at its left edge, the same size and spot as the Character window's
+    // Recommended Gear button, so we sit exactly there.
     private const float ButtonSizeUnits = 36f;
-    private const float ButtonRightUnits = 706f;
+    private const float ButtonLeftUnits = 392f;
     private const float ButtonTopUnits = 46f;
 
     private readonly Plugin plugin;
@@ -51,7 +51,7 @@ public sealed class RetainerButtonOverlay : Window
             var scale = RetainerWindow.Scale;
             buttonSizePx = ButtonSizeUnits * scale;
             Position = new Vector2(
-                pos.X + ((ButtonRightUnits - ButtonSizeUnits) * scale),
+                pos.X + (ButtonLeftUnits * scale),
                 pos.Y + (ButtonTopUnits * scale));
             PositionCondition = ImGuiCond.Always;
         }
@@ -73,7 +73,7 @@ public sealed class RetainerButtonOverlay : Window
         {
             // Scale the glyph with the window so it fills the button like the game's icon does.
             ImGui.SetWindowFontScale(buttonSizePx / 36f * 1.1f);
-            var icon = running ? FontAwesomeIcon.Hourglass : FontAwesomeIcon.SyncAlt;
+            var icon = running ? FontAwesomeIcon.Hourglass : FontAwesomeIcon.Male;
             if (ImGui.Button(icon.ToIconString(), size))
                 plugin.OpenPreview();
             ImGui.SetWindowFontScale(1f);
