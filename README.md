@@ -1,4 +1,9 @@
+<img align="left" src="images/icon.png" width="80" height="80" alt="Auto Gear Retainer icon"/>
+
 # Auto Gear Retainer
+
+A **Recommended Gear** button for your retainers.
+<br clear="left"/>
 
 A Dalamud plugin that adds a **Recommended Gear** button to your retainer's gear window. It works like the game's own button on your Character window, but for retainers.
 
@@ -6,13 +11,20 @@ It looks through your bags and Armoury Chest, picks the highest item level gear 
 
 ## Install
 
-Add the plugin repository once, then install from the plugin list (you get updates automatically):
+This plugin isn't on the official Dalamud plugin list. It's available from [benwhale's plugin repository](https://github.com/benwhale/dalamud-plugins): add that to Dalamud once, and after that this plugin installs and updates like any other.
+
+You need [XIVLauncher](https://goatcorp.github.io/) with Dalamud (in-game plugins) enabled.
 
 1. In game, type `/xlsettings` and open the **Experimental** tab.
-2. Under **Custom Plugin Repositories**, paste
-   `https://raw.githubusercontent.com/benwhale/dalamud-plugins/main/repo.json`,
-   tick **Enabled**, click **+**, then **Save and Close**.
-3. Type `/xlplugins`, search for **Auto Gear Retainer** and click **Install**.
+2. Scroll past **Dev Plugin Locations** to **Custom Plugin Repositories**. If there's a warning, read it and accept it.
+3. Paste this URL into the empty box, click **+**, and make sure **Enabled** is ticked:
+   ```
+   https://raw.githubusercontent.com/benwhale/dalamud-plugins/main/repo.json
+   ```
+4. Click **Save and Close**.
+5. Type `/xlplugins`, search for **Auto Gear Retainer** and click **Install**.
+
+Adding the repository doesn't install anything by itself; it just makes the plugins available.
 
 ## Using it
 
@@ -48,12 +60,40 @@ The game also blocks some unique-item moves for retainers, and the plugin follow
 
 Equipping follows the same approach as [Artisan](https://github.com/PunishXIV/Artisan)'s gear swap. It calls `InventoryManager.MoveItemSlot` once for each item, from your bag or Armoury slot into the retainer's equipped-items container. That's the same move as dragging the item onto the retainer's gear window yourself. The item the retainer was wearing goes back into the slot the new one came from.
 
-- **One item at a time:** it waits until the item actually shows up on the retainer before starting the next one, with a configurable delay between moves (default 300 ms).
+- **One item at a time:** it waits until the item actually shows up on the retainer before starting the next one, with a pause between moves (around 300 ms by default, adjustable in settings). Pauses vary each time, with the occasional longer break, so it never runs at a machine-perfect rhythm.
 - **Retries:** up to 3 tries per item, with a 3 second timeout for each.
 - **Stops** if you close the gear window, switch retainer, or the item is no longer where it was. You can also click **Stop** at any time.
 - **Only on request:** nothing runs on its own. Every equip comes from you clicking **Equip**, and it only makes moves you could make by hand.
 
-## Building it yourself
+## Known limitations
+
+- It only uses gear in your bags and Armoury Chest, not gear stored in the retainer's own inventory. Pull that into your bags first; that's also how the game itself expects you to equip a retainer.
+
+## Status
+
+In regular use. The Recommended Gear button and equipping have been tested in game. The venture check (it won't try to change gear while a retainer is away) is newer and has had less use.
+
+## Support
+
+Found a bug or have an idea? Open an issue on this repository's [Issues page](https://github.com/benwhale/auto-gear-retainer/issues). If something went wrong, include what you were doing and the plugin's lines from `/xllog` (type `AutoGearRetainer` in its filter box).
+
+## Disclaimer
+
+Using any third-party plugin, including this one, is against the FINAL FANTASY XIV Terms of Service, and Square Enix has said that accounts using them can be suspended or banned. **You use this plugin at your own risk.**
+
+This plugin doesn't only change what you see. When you ask it to, it acts for you: it moves gear from your bags and Armoury Chest onto your retainer, one item at a time. Those are the same moves you could make by hand, made at a person's pace, and it never acts on its own. But they are real actions sent to the game's servers.
+
+To keep your risk low, don't show the plugin on stream or in screenshots, and don't talk about it in game or in public channels.
+
+This plugin is provided "as is", without warranty of any kind. The author isn't responsible for anything that happens to your account, items or game as a result of using it.
+
+## Legal
+
+FINAL FANTASY is a registered trademark of Square Enix Holdings Co., Ltd. FINAL FANTASY XIV © SQUARE ENIX CO., LTD. All Rights Reserved. This project is not affiliated with or endorsed by Square Enix.
+
+## For developers
+
+### Building it yourself
 
 Requires the .NET 10 SDK and Dalamud API 15 (the Dalamud.NET.Sdk downloads everything else).
 
@@ -63,16 +103,6 @@ dotnet build -c Release
 
 Then in game, open `/xlsettings` → Experimental → Dev Plugin Locations, add `AutoGearRetainer/bin/Release/AutoGearRetainer.dll` (or the folder it's in), and enable it in `/xlplugins` → Dev Tools.
 
-## Known limitations / things to check first time
-
-- **Not yet tested in game.** It compiles against Dalamud 15.0.4.2, but the first run should be on a retainer whose gear you don't mind moving around. Check `/xllog` if anything looks off.
-- The button assumes the game's retainer gear window is the addon called `RetainerCharacter`. If the button doesn't appear, that name is the first thing to check (`/xldata` → Addon Inspector while the window is open), in `Gear/RetainerWindow.cs`.
-- It only uses items in your bags and Armoury Chest, not items stored in the retainer's own inventory. Pull those into your bags first. This is also how the game itself expects you to equip a retainer.
-
-## Releasing a new version
+### Releasing a new version
 
 On GitHub, go to **Releases → Draft a new release**, type a new tag like `v1.2.3` (choose "Create new tag on publish"), click **Generate release notes**, then **Publish release**. (Or from a terminal: `gh release create v1.2.3 --generate-notes`.) The **Release** Action builds the plugin with that version and attaches `latest.zip` to the release, and the plugin repository picks it up within about 30 minutes.
-
-## Disclaimer
-
-Third-party tools are against the FFXIV Terms of Service. Use at your own risk.
