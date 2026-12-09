@@ -4,6 +4,16 @@ A Dalamud plugin that adds a **Recommended Gear** button to your retainer's gear
 
 It looks through your bags and Armoury Chest, picks the highest item level gear your retainer's class can wear at its current level, and **skips anything saved in your gearsets**. It shows you what will change and only equips the gear when you click **Equip**.
 
+## Install
+
+Add the plugin repository once, then install from the plugin list (you get updates automatically):
+
+1. In game, type `/xlsettings` and open the **Experimental** tab.
+2. Under **Custom Plugin Repositories**, paste
+   `https://raw.githubusercontent.com/benwhale/dalamud-plugins/main/repo.json`,
+   tick **Enabled**, click **+**, then **Save and Close**.
+3. Type `/xlplugins`, search for **Auto Gear Retainer** and click **Install**.
+
 ## Using it
 
 1. Summon a retainer and choose **View retainer attributes and gear**.
@@ -43,7 +53,7 @@ Equipping follows the same approach as [Artisan](https://github.com/PunishXIV/Ar
 - **Stops** if you close the gear window, switch retainer, or the item is no longer where it was. You can also click **Stop** at any time.
 - **Only on request:** nothing runs on its own. Every equip comes from you clicking **Equip**, and it only makes moves you could make by hand.
 
-## Building
+## Building it yourself
 
 Requires the .NET 10 SDK and Dalamud API 15 (the Dalamud.NET.Sdk downloads everything else).
 
@@ -58,6 +68,10 @@ Then in game, open `/xlsettings` → Experimental → Dev Plugin Locations, add 
 - **Not yet tested in game.** It compiles against Dalamud 15.0.4.2, but the first run should be on a retainer whose gear you don't mind moving around. Check `/xllog` if anything looks off.
 - The button assumes the game's retainer gear window is the addon called `RetainerCharacter`. If the button doesn't appear, that name is the first thing to check (`/xldata` → Addon Inspector while the window is open), in `Gear/RetainerWindow.cs`.
 - It only uses items in your bags and Armoury Chest, not items stored in the retainer's own inventory. Pull those into your bags first. This is also how the game itself expects you to equip a retainer.
+
+## Releasing a new version
+
+Push a version tag, e.g. `git tag v1.2.3 && git push origin v1.2.3`. The **Release** Action builds the plugin with that version and publishes a GitHub release with `latest.zip`; the plugin repository picks it up within about 30 minutes.
 
 ## Disclaimer
 
