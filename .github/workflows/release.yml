@@ -43,6 +43,6 @@ jobs:
       - name: Publish the release
         uses: softprops/action-gh-release@v2
         with:
-          files: AutoGearRetainer/bin/x64/Release/AutoGearRetainer/latest.zip
+          files: AutoGearRetainer/bin/**/AutoGearRetainer/latest.zip
           generate_release_notes: true
           fail_on_unmatched_files: true
