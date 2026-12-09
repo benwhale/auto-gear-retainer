@@ -8,6 +8,7 @@
     <Description>Adds a Recommended Gear button to the retainer's gear window. It picks the highest item level gear the retainer's class and level can wear from your inventory and Armoury Chest, skips anything saved in your gearsets, shows a preview and equips it on confirm.</Description>
     <RepoUrl>https://github.com/benwhale/auto-gear-retainer</RepoUrl>
     <Tags>retainer;gear;ventures</Tags>
+    <IconUrl>https://raw.githubusercontent.com/benwhale/auto-gear-retainer/main/images/icon.png</IconUrl>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 </Project>
