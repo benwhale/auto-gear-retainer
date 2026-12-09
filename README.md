@@ -61,7 +61,7 @@ Requires the .NET 10 SDK and Dalamud API 15 (the Dalamud.NET.Sdk downloads every
 dotnet build -c Release
 ```
 
-Then in game, open `/xlsettings` → Experimental → Dev Plugin Locations, add `AutoGearRetainer/bin/x64/Release/AutoGearRetainer.dll` (or the folder it's in), and enable it in `/xlplugins` → Dev Tools.
+Then in game, open `/xlsettings` → Experimental → Dev Plugin Locations, add `AutoGearRetainer/bin/Release/AutoGearRetainer.dll` (or the folder it's in), and enable it in `/xlplugins` → Dev Tools.
 
 ## Known limitations / things to check first time
 

@@ -32,6 +32,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: AutoGearRetainer
-          path: AutoGearRetainer/bin/x64/Release/AutoGearRetainer/latest.zip
+          path: AutoGearRetainer/bin/**/AutoGearRetainer/latest.zip
           if-no-files-found: error
           retention-days: 7
