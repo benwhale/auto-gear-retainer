@@ -76,7 +76,7 @@ public sealed unsafe class EquipQueue
         {
             steps.Dequeue();
             Done++;
-            nextActionAt = DateTime.UtcNow.AddMilliseconds(moveDelayMs);
+            nextActionAt = Pace.Next(moveDelayMs);
             if (steps.Count == 0)
             {
                 Status = $"Done: equipped {Done} item(s).";
